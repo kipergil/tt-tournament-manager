@@ -1,0 +1,24 @@
+{
+  "name": "tt-tournament-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Table tennis tournament desk: set-up, players, draws, check-in, scores, knockouts, prizes and printing.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "offline": "node scripts/offline.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "dependencies": {
+    "@sparticuz/chromium": "137.0.1",
+    "jspdf": "2.5.2",
+    "jspdf-autotable": "3.8.4",
+    "puppeteer-core": "24.10.0",
+    "xlsx": "0.18.5"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "playwright": "1.63.0"
+  }
+}
