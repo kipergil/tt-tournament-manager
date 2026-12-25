@@ -4,7 +4,7 @@ const rd=f=>readFileSync(f,'utf8'),P='public/';
 if(!existsSync(P+'vendor/jspdf.js')){console.error('Run "npm run build" first.');process.exit(1)}
 const pics=Object.fromEntries((existsSync(P+'guide')?readdirSync(P+'guide'):[]).map(f=>[f.replace('.webp',''),'data:image/webp;base64,'+readFileSync(P+'guide/'+f).toString('base64')]));
 const libs=['jspdf','autotable','xlsx'].map(n=>'<script>'+rd(P+`vendor/${n}.js`).replace(/<\/script/gi,'<\\/script')+'</script>').join('');
-const js=['core','store','app','guide','act','pdf'].map(n=>rd(`src/${n}.js`)).join('\n').replace('src="guide/${img}.webp"','src="${GIMG[img]}"').replace('const GSEC=',()=>'const GIMG='+JSON.stringify(pics)+';const GSEC=');
+const js=['core','store','app','guide','act','pdf'].map(n=>rd(`src/${n}.js`)).join('\n').replace('src="guide/${img}.webp"','src="${GIMG[img]}"').replace('href="videos/index.html"','href="https://tt-batts-tournament.vercel.app/videos"').replace('const GSEC=',()=>'const GIMG='+JSON.stringify(pics)+';const GSEC=');
 let h=rd('src/index.html');
 h=h.replace(/<link[^>]*href="desk\.css"[^>]*>/,()=>'<style>'+rd('src/desk.css')+'</style>');
 const i=h.indexOf('<script src="core.js">'),j=h.lastIndexOf('</script>')+9;

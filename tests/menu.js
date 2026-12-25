@@ -10,7 +10,7 @@ for(const [w,h,scheme] of [[360,640,'light'],[390,844,'light'],[1024,768,'light'
     exit=()=>p.evaluate(()=>document.querySelector('#side .sx a')?.textContent.trim()||null),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const tag=`${w}px ${scheme}:`;
   // 1. Before any tournament is open
-  await open();A(same(await links(),['How to use this'])&&await exit()===null,`${tag} on the tournaments page the menu holds only the guide`);
+  await open();A(same(await links(),['How to use this','Video tutorials'])&&await exit()===null,`${tag} on the tournaments page the menu holds only the guide and the videos`);
   await p.click('#side li a');await W();A(!(await isOpen())&&await hash()==='#guide',`${tag} the guide opens and the menu closes`);
   await open();A(await exit()==='Back to all tournaments',`${tag} from the guide the menu offers the way back`);
   await p.click('#side .sx a');await W();A(!(await isOpen())&&await hash()==='#tournaments',`${tag} Back to all tournaments works`);
@@ -18,7 +18,7 @@ for(const [w,h,scheme] of [[360,640,'light'],[390,844,'light'],[1024,768,'light'
   await p.click('main [data-a=sample]');await p.click('[data-a=mkSample]');await W(900);
   const id=await p.evaluate(()=>location.hash.slice(1).split('-')[0]),stored=()=>p.evaluate(id=>(localStorage['ttdesk2:'+id+':players']||'').length+'/'+(localStorage['ttdesk2:'+id+':matches']||'').length,id),before=await stored();
   await open();const L=await links();
-  A(same(L,['Print and save','Big screen for the hall','Umpires','Table layout','Events','Name, date and place','How to use this']),`${tag} the tournament menu lists its six pages and the guide`);
+  A(same(L,['Print and save','Big screen for the hall','Umpires','Table layout','Events','Name, date and place','How to use this','Video tutorials']),`${tag} the tournament menu lists its six pages, the guide and the videos`);
   A(same(await heads(),['Sample tournament 1','Help']),`${tag} two headings: the tournament and Help`);
   const txt=await p.evaluate(()=>document.querySelector('#side').innerText);
   A(!/New tournament/.test(txt)&&!L.includes('All tournaments'),`${tag} New tournament and All tournaments are no longer listed`);
@@ -40,7 +40,7 @@ for(const [w,h,scheme] of [[360,640,'light'],[390,844,'light'],[1024,768,'light'
   // 4. Exit, then open the tournament again
   await p.locator('#side .sx a').scrollIntoViewIfNeeded();await p.tap('#side .sx a');await W(400);
   A(!(await isOpen())&&await hash()==='#tournaments'&&(await p.textContent('h1'))==='Choose a tournament',`${tag} Exit goes to the tournaments page`);
-  await open();A(same(await links(),['How to use this'])&&await exit()===null,`${tag} after exiting, the menu is the short one again`);await p.keyboard.press('Escape');await W();
+  await open();A(same(await links(),['How to use this','Video tutorials'])&&await exit()===null,`${tag} after exiting, the menu is the short one again`);await p.keyboard.press('Escape');await W();
   await p.click('main [data-a=openT]');await W(400);
   A((await hash()).startsWith('#'+id+'-')&&await stored()===before,`${tag} the tournament opens again with everything in place`);
   // 5. Keyboard: the Exit button can be reached and shows focus

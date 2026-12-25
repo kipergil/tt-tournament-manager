@@ -2,8 +2,9 @@
 import {mkdirSync,copyFileSync,readFileSync,readdirSync} from 'node:fs';
 import {createServer} from 'node:http';
 const out='public/',nm='node_modules/';
-for(const d of['','vendor','guide'])mkdirSync(out+d,{recursive:true});
+for(const d of['','vendor','guide','videos'])mkdirSync(out+d,{recursive:true});
 for(const f of readdirSync('src'))copyFileSync('src/'+f,out+f);
+for(const f of readdirSync('videos/site'))copyFileSync('videos/site/'+f,out+'videos/'+f);
 copyFileSync(nm+'jspdf/dist/jspdf.umd.min.js',out+'vendor/jspdf.js');
 copyFileSync(nm+'jspdf-autotable/dist/jspdf.plugin.autotable.min.js',out+'vendor/autotable.js');
 copyFileSync(nm+'xlsx/dist/xlsx.full.min.js',out+'vendor/xlsx.js');

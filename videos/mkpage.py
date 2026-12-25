@@ -17,7 +17,7 @@ nav='<nav aria-label="Features">\n'+''.join(f'<a href="#{i}">{e(n)}</a>\n' for i
 secs='\n'.join(f'''<section class="f" id="{i}" aria-labelledby="t-{i}">
 <h2 id="t-{i}">{e(t)}</h2>
 <p class="step">{e(st)}</p>
-<video controls preload="metadata" src="videos/{i}-{VER.get(i,V)}.mp4" aria-label="{e(t.split('. ',1)[1])}"></video>
+<video controls preload="metadata" src="/videos/{i}-{VER.get(i,V)}.mp4" aria-label="{e(t.split('. ',1)[1])}"></video>
 <ul>{''.join(f'<li>{e(b)}</li>' for b in bl)}</ul>
 </section>
 ''' for i,n,t,st,bl in F)

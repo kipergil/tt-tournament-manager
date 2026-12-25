@@ -30,7 +30,7 @@ npm run build && npm run offline && npm test
 | `src/` | The app. `core.js` rules and ranking, `store.js` tournaments and saving, `app.js` pages, `act.js` button actions, `pdf.js` printing, `guide.js` the guide, `desk.css` the look |
 | `scripts/` | Build, offline copy, local server, test runner |
 | `tests/` | Ranking logic, menu, messages, Excel export and print selection |
-| `videos/` | The tutorial videos (`site/` is the finished page) and the scripts that record them |
+| `videos/` | The tutorial videos (`site/` is the finished page, live at `/videos`) and the scripts that record them |
 
 ## Tutorial videos
 
