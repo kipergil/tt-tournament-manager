@@ -3,7 +3,7 @@
 A web page that runs a table tennis tournament: set-up, players, draws, check-in, scores, knockouts, prizes and printing.
 It is plain HTML, CSS and JavaScript. There is no server: players and results stay in the browser on one device.
 
-Live site: https://tt-batts-tournament.vercel.app
+Live site: https://tt-tournament-manager.vercel.app
 
 ## Run it
 
