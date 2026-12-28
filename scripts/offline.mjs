@@ -5,7 +5,7 @@ if(!existsSync(P+'vendor/jspdf.js')){console.error('Run "npm run build" first.')
 const pics=Object.fromEntries((existsSync(P+'guide')?readdirSync(P+'guide'):[]).map(f=>[f.replace('.webp',''),'data:image/webp;base64,'+readFileSync(P+'guide/'+f).toString('base64')]));
 const libs=['jspdf','autotable','xlsx'].map(n=>'<script>'+rd(P+`vendor/${n}.js`).replace(/<\/script/gi,'<\\/script')+'</script>').join('');
 const js=['core','store','app','guide','act','pdf'].map(n=>rd(`src/${n}.js`)).join('\n').replace('src="guide/${img}.webp"','src="${GIMG[img]}"').replace('href="videos/index.html"','href="https://tt-tournament-manager.vercel.app/videos"').replace('const GSEC=',()=>'const GIMG='+JSON.stringify(pics)+';const GSEC=');
-let h=rd('src/index.html');
+let h=rd('src/index.html').replace(/<!-- Umami[^>]*-->\s*<script async[^>]*><\/script>\s*/,'');
 h=h.replace(/<link[^>]*href="desk\.css"[^>]*>/,()=>'<style>'+rd('src/desk.css')+'</style>');
 const i=h.indexOf('<script src="core.js">'),j=h.lastIndexOf('</script>')+9;
 h=h.slice(0,i)+libs+'<script>{'+js+'\n}</script>'+h.slice(j);
